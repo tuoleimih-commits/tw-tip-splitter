@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免安裝的台幣小費與聚餐分帳計算器。">
+  <title>小費與分帳計算器</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #20312c; background: #f1f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 520px); padding: clamp(24px, 6vw, 40px); background: white; border: 1px solid #dce8de; border-radius: 22px; box-shadow: 0 18px 60px #284b3514; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; } .intro { color: #5d7166; margin: 0 0 28px; }
+    label { display: block; font-weight: 650; margin: 18px 0 7px; }
+    input { width: 100%; padding: 13px 14px; border: 1px solid #c7d7cc; border-radius: 11px; font: inherit; font-size: 1.05rem; }
+    input:focus { outline: 3px solid #a6d6b4; border-color: #267346; }
+    button { margin-top: 24px; width: 100%; padding: 14px; border: 0; border-radius: 11px; background: #207447; color: white; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    button:hover { background: #175e38; } #result { margin-top: 24px; padding: 18px; border-radius: 13px; background: #f3f8f4; min-height: 78px; }
+    #result h2 { margin: 0 0 9px; font-size: 1.05rem; } #result p { margin: 7px 0; } .share { font-weight: 750; font-size: 1.18rem; } .note { color: #5d7166; font-size: .9rem; } .error { color: #a02020; }
+    footer { color: #718178; text-align: center; font-size: .85rem; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>小費與分帳計算器</h1>
+    <p class="intro">輸入帳單金額和人數，快速算出含小費的公平分帳。</p>
+    <form id="split-form">
+      <label for="amount">帳單金額（新台幣）</label>
+      <input id="amount" type="number" min="0" step="1" value="1200" required>
+      <label for="tip">小費比例（％）</label>
+      <input id="tip" type="number" min="0" max="100" step="0.1" value="10" required>
+      <label for="people">分攤人數</label>
+      <input id="people" type="number" min="1" step="1" value="3" required>
+      <button type="submit">計算分帳</button>
+    </form>
+    <section id="result" aria-live="polite"><p>送出上方資料即可查看分帳結果。</p></section>
+    <footer>免安裝、免上傳資料，直接在瀏覽器中使用。</footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

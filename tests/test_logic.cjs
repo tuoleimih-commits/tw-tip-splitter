@@ -6,6 +6,7 @@ const context = {};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('logic.js', 'utf8'), context);
 const calculateSplit = context.TipSplitter.calculateSplit;
+const formatTWD = context.TipSplitter.formatTWD;
 
 test('calculates tip and splits remainder so shares add up exactly', () => {
   const result = calculateSplit(1000, 10, 3);
@@ -17,6 +18,14 @@ test('calculates tip and splits remainder so shares add up exactly', () => {
 
 test('supports zero tip and one person', () => {
   assert.equal(calculateSplit(500, 0, 1).each, 500);
+});
+
+test('formats amounts with an unambiguous NT$ prefix', () => {
+  assert.equal(formatTWD(1100), 'NT$1,100');
+  assert.equal(formatTWD(0), 'NT$0');
+  assert.equal(formatTWD(366.4), 'NT$366');
+  assert.equal(formatTWD(-500), '-NT$500');
+  assert.throws(() => formatTWD(Number.NaN), /金額/);
 });
 
 test('rejects invalid amount, tip, and people count', () => {

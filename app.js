@@ -1,6 +1,6 @@
 const form = document.querySelector('#split-form');
 const result = document.querySelector('#result');
-const money = value => new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 }).format(value);
+const money = value => TipSplitter.formatTWD(value);
 
 form.addEventListener('submit', event => {
   event.preventDefault();

@@ -15,5 +15,14 @@
     const extraPeople = total % people;
     return { amount, tip, total, people, each, extraPeople, higherShare: each + 1 };
   }
-  root.TipSplitter = Object.freeze({ calculateSplit });
+  function formatTWD(value) {
+    if (!Number.isFinite(value)) {
+      throw new TypeError('金額必須是有限數字。');
+    }
+    const rounded = Math.round(Math.abs(value));
+    const sign = value < 0 ? '-' : '';
+    return sign + 'NT$' + new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 0 }).format(rounded);
+  }
+
+  root.TipSplitter = Object.freeze({ calculateSplit, formatTWD });
 })(globalThis);
